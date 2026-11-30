@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>১৮৪১ : দিনগুলো ঢাকা কলেজের</title>
+<meta name="description" content="১৮৪১ : দিনগুলো ঢাকা কলেজের — আবরার হাসান সানিমের ঢাকা কলেজজীবনের স্মৃতিচারণ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700;800;900&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --W:460px; --H:690px;
+  --cv:#5b1a18; --ac:#c9a45c;
+  --paper:#f5eedc; --ink:#2b231c; --ink-soft:#6f604f;
+  --scene:#16120f;
+  --ui:'Hind Siliguri', system-ui, sans-serif;
+  --serif:'Noto Serif Bengali', 'Tiro Bangla', serif;
+  --text:'Tiro Bangla', 'Noto Serif Bengali', serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:var(--ui); color:#efe6d6; overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, #3b2e24 0%, #221b16 55%, #120f0c 100%);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* grain */
+  content:''; position:fixed; inset:0; pointer-events:none; opacity:.18; mix-blend-mode:overlay; z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+button{font-family:inherit}
+
+/* ---------- top & bottom bars ---------- */
+#topbar{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:20}
+.brand{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.02em;color:#e9dcc4;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-family:var(--ui);font-weight:400;opacity:.6;margin-left:8px;font-size:13px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(233,220,196,.18);background:rgba(255,255,255,.03);color:#e9dcc4;display:grid;place-items:center;cursor:pointer;opacity:.55;transition:.2s}
+.icon-btn:hover{opacity:1;background:rgba(255,255,255,.08)}
+.top-right{display:flex;gap:8px;align-items:center}
+#editFab{display:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(201,164,92,.5);background:rgba(201,164,92,.15);color:#f3e2bd;cursor:pointer;font-size:14px}
+body.is-admin #editFab{display:inline-flex;align-items:center;gap:6px}
+
+#bottombar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:14px;z-index:20;padding:0 12px}
+.pill{height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(233,220,196,.2);background:rgba(255,255,255,.04);color:#e9dcc4;font-size:14px;cursor:pointer;transition:.2s;white-space:nowrap}
+.pill:hover{background:rgba(255,255,255,.1)}
+#indicator{font-size:14px;color:#d9ccb4;min-width:150px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ---------- stage ---------- */
+#stage{position:fixed;top:56px;bottom:64px;left:0;right:0;display:flex;align-items:center;justify-content:center;z-index:5;touch-action:pan-y}
+#fitbox{position:relative}
+#scaler{position:absolute;left:0;top:0;transform-origin:0 0}
+#book{position:relative;width:calc(var(--W) * 2);height:var(--H);transition:transform .9s cubic-bezier(.3,.1,.25,1)}
+body.single #book{width:var(--W)}
+#book.no-anim, #book.no-anim *{transition:none !important;animation:none !important}
+
+.book-shadow{position:absolute;top:2%;bottom:-1%;left:50%;width:50%;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 10px 22px rgba(0,0,0,.4);transition:left .9s,width .9s;pointer-events:none}
+.book-shadow.open{left:0;width:100%}
+.book-shadow.end{left:0;width:50%}
+body.single .book-shadow{left:0;width:100%}
+
+.leaf{position:absolute;top:0;left:50%;width:var(--W);height:var(--H);transform-origin:left center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  transform:perspective(2600px) rotateY(0deg);transition:transform .95s cubic-bezier(.35,.05,.2,1);cursor:pointer}
+body.single .leaf{left:0}
+.leaf.flipped{transform:perspective(2600px) rotateY(-180deg)}
+.leaf.gone{visibility:hidden}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.face::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%)}
+.face.back::after{background:linear-gradient(270deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%)}
+.leaf.turning .face::after{animation:shade .95s var(--d,0ms) ease-in-out}
+@keyframes shade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+
+/* ---------- arrows ---------- */
+.arrow{position:fixed;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;z-index:15;cursor:pointer;
+  border:1px solid rgba(233,220,196,.28);background:rgba(20,16,13,.45);color:#f0e4cc;display:grid;place-items:center;transition:.25s;backdrop-filter:blur(4px)}
+.arrow:hover{background:rgba(201,164,92,.25);border-color:rgba(201,164,92,.7)}
+.arrow:disabled{opacity:.18;cursor:default;background:transparent}
+#prevBtn{left:22px} #nextBtn{right:22px}
+.arrow svg{width:22px;height:22px}
+body.single .arrow{top:auto;bottom:10px;transform:none;width:44px;height:44px}
+body.single #prevBtn{left:12px} body.single #nextBtn{right:12px}
+
+/* ---------- cover ---------- */
+.cover,.backcover{position:absolute;inset:0;color:var(--ac);overflow:hidden;
+  background-color:var(--cv);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 80% 60% at 35% 25%, rgba(255,255,255,.10), transparent 70%),
+    linear-gradient(160deg, rgba(255,255,255,.04), rgba(0,0,0,.28));
+  border-radius:2px 6px 6px 2px}
+.backcover{border-radius:6px 2px 2px 6px}
+.cover .cv-img{position:absolute;inset:0;background-size:cover;background-position:center}
+.cover .cv-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.15) 40%,rgba(0,0,0,.55))}
+.cover::before{content:'';position:absolute;top:0;bottom:0;left:0;width:34px;z-index:2;
+  background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.07) 30%,rgba(0,0,0,.22) 55%,transparent)}
+.backcover::before{content:'';position:absolute;top:0;bottom:0;right:0;width:34px;z-index:2;
+  background:linear-gradient(270deg,rgba(0,0,0,.5),rgba(255,255,255,.07) 30%,rgba(0,0,0,.22) 55%,transparent)}
+.cv-frame{position:absolute;inset:26px 26px 26px 44px;border:1px solid color-mix(in srgb,var(--ac) 70%,transparent);z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 24px 30px}
+.cv-frame::before{content:'';position:absolute;inset:5px;border:.5px solid color-mix(in srgb,var(--ac) 40%,transparent);pointer-events:none}
+.backcover .cv-frame{inset:26px 44px 26px 26px;justify-content:center}
+.foil{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 55%,#000) 0%,color-mix(in srgb,var(--ac) 45%,#fff) 38%,var(--ac) 52%,color-mix(in srgb,var(--ac) 70%,#000) 70%,color-mix(in srgb,var(--ac) 60%,#fff) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.cv-tag{font-family:var(--ui);font-size:13px;letter-spacing:.12em;opacity:.9;margin-bottom:auto;color:color-mix(in srgb,var(--ac) 85%,#fff)}
+.cv-arch{position:relative;width:250px;height:250px;display:grid;place-items:center;margin-top:18px}
+.cv-arch svg{position:absolute;inset:0;width:100%;height:100%}
+.cv-title{position:relative;font-family:var(--serif);font-weight:900;font-size:92px;line-height:1;margin-top:46px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.cv-orn{display:flex;align-items:center;gap:10px;margin:22px 0 14px;width:70%}
+.cv-orn i{flex:1;height:1px;background:color-mix(in srgb,var(--ac) 70%,transparent)}
+.cv-orn b{width:7px;height:7px;transform:rotate(45deg);background:var(--ac)}
+.cv-sub{font-family:var(--serif);font-weight:700;font-size:25px;color:color-mix(in srgb,var(--ac) 80%,#fff)}
+.cv-author{margin-top:auto;font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.04em;color:color-mix(in srgb,var(--ac) 85%,#fff)}
+.bc-text{font-family:var(--text);font-style:italic;font-size:19px;line-height:1.8;color:color-mix(in srgb,var(--ac) 70%,#fff);max-width:290px}
+.bc-mark{font-family:var(--serif);font-size:40px;margin-bottom:6px}
+.bc-author{margin-top:22px;font-family:var(--serif);font-size:14px;letter-spacing:.08em;opacity:.85}
+.bc-year{position:absolute;bottom:26px;left:0;right:0;font-family:var(--serif);font-size:15px;letter-spacing:.3em;opacity:.7}
+
+.endpaper{position:absolute;inset:0;background-color:color-mix(in srgb,var(--cv) 82%,#000);
+  background-image:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb,var(--ac) 22%,transparent) 1.2px, transparent 1.6px),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb,var(--ac) 12%,transparent) 1px, transparent 1.4px);
+  background-size:22px 22px,22px 22px;background-position:0 0,11px 11px}
+.endpaper.r{box-shadow:inset 18px 0 30px -12px rgba(0,0,0,.6)}
+.endpaper.l{box-shadow:inset -18px 0 30px -12px rgba(0,0,0,.6)}
+
+/* ---------- pages ---------- */
+.page{position:absolute;inset:0;background:var(--paper);color:var(--ink);
+  background-image:radial-gradient(ellipse 120% 90% at 50% 40%, rgba(255,255,255,.5), rgba(214,196,160,.18));}
+.page.right{border-radius:0 4px 4px 0;box-shadow:inset 22px 0 26px -16px rgba(80,55,25,.45), inset -1px 0 0 rgba(0,0,0,.05)}
+.page.left{border-radius:4px 0 0 4px;box-shadow:inset -22px 0 26px -16px rgba(80,55,25,.45), inset 1px 0 0 rgba(0,0,0,.05)}
+.page.blank{}
+.pg-head{position:absolute;top:26px;left:50px;right:50px;text-align:center;font-family:var(--text);font-size:11.5px;color:#9a8670;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-head::after{content:'';display:block;width:36px;height:1px;background:#d2c2a6;margin:7px auto 0}
+.pg-foot{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-family:var(--serif);font-size:12.5px;color:#8a7760}
+.pg-body{position:absolute;top:62px;bottom:58px;left:48px;right:48px;overflow:hidden}
+.flow{display:flow-root;font-family:var(--text);font-size:15.2px;line-height:1.82;text-align:justify;hyphens:none}
+.pg-body.vb .flow{position:absolute;left:0;right:0;bottom:0}
+
+.flow p{margin:0 0 .62em}
+.flow p.split-a{text-align-last:justify;margin-bottom:0}
+.flow .al-center{text-align:center !important;text-align-last:center !important}
+.flow .al-right{text-align:right !important;text-align-last:right !important}
+.flow h3{font-family:var(--serif);font-size:16.5px;font-weight:700;margin:.9em 0 .4em;text-align:left;color:#3a2a1e}
+.flow blockquote{margin:.4em 0 .9em;padding:.2em 0 .2em 16px;border-left:2px solid color-mix(in srgb,var(--cv) 55%,transparent);font-style:italic;color:#4a3b2e}
+.flow blockquote p{margin:0}
+.flow hr{border:0;margin:1em 0;text-align:center;height:1.4em}
+.flow hr::after{content:'✻   ✻   ✻';white-space:pre;color:#a48c6c;font-size:12px}
+.flow strong{font-weight:700}
+
+.sec-title{font-family:var(--serif);font-weight:700;font-size:23px;text-align:center;margin:34px 0 26px;color:#2a1d14;line-height:1.4}
+.sec-title::after{content:'';display:block;width:42px;height:1px;background:color-mix(in srgb,var(--cv) 60%,transparent);margin:14px auto 0}
+.sec-sub{font-family:var(--serif);text-align:center;color:color-mix(in srgb,var(--cv) 75%,#245);margin:-14px 0 24px !important;font-size:16px}
+.lay-simple{text-align:left}
+.flow p.lay-simple{margin-bottom:.95em}
+.flow .lay-center{text-align:center;text-align-last:center}
+.flow .lay-small{font-size:12.8px;line-height:1.7;text-align:left}
+.flow p.lay-small{margin:0 0 .25em}
+.flow .lay-intro{font-style:italic;text-align:center;text-align-last:center;color:#5d4c3c;font-size:14.4px;padding:0 10px}
+.sec-title.lay-titlepage{text-align:left;font-size:25px;margin:30px 0 18px}
+.sec-title.lay-titlepage::after{display:none}
+.sec-sub.lay-titlepage{text-align:left;margin:-8px 0 34px !important}
+.flow .lay-titlepage{text-align:left}
+.flow h3.lay-titlepage{margin-top:.6em}
+
+.ht{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:110px}
+.ht-title{font-family:var(--serif);font-weight:900;font-size:74px;line-height:1;color:#1f1712}
+.ht-rule{width:78%;height:1px;background:#3a2c20;margin:26px 0 18px}
+.ht-sub{font-family:var(--serif);font-weight:600;font-size:21px;color:#2b2018}
+.ht-foot{margin-top:auto;margin-bottom:70px;font-family:var(--serif);font-size:17px}
+.ht-foot p{margin:0}
+
+.part-head{text-align:center;margin:38px 0 18px}
+.part-label{font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.32em;color:color-mix(in srgb,var(--cv) 85%,#000);text-indent:.32em}
+.part-title{font-family:var(--serif);font-weight:800;font-size:30px;margin-top:8px;color:#22170f;line-height:1.35}
+.orn{font-size:20px;color:color-mix(in srgb,var(--cv) 70%,#000);margin-top:10px;opacity:.8}
+.part-rule{height:1px;background:linear-gradient(90deg,transparent,#bca98a,transparent);margin:8px 0 22px}
+
+.ch-head{margin:30px 0 22px}
+.ch-num{font-family:var(--ui);font-size:12px;letter-spacing:.24em;color:#a28b6c;margin-bottom:2px}
+.ch-row{display:flex;align-items:flex-start;gap:8px}
+.qmark{font-family:Georgia,'Times New Roman',serif;font-size:70px;line-height:.9;height:44px;color:color-mix(in srgb,var(--cv) 85%,#000);font-weight:700}
+.ch-title{font-family:var(--serif);font-weight:700;font-size:21.5px;line-height:1.45;margin:14px 0 0;color:#20160f;text-align:left}
+.ch-head::after{content:'';display:block;width:56px;height:1.5px;background:color-mix(in srgb,var(--cv) 60%,transparent);margin:16px 0 0 2px}
+
+.toc-part{font-family:var(--serif);font-weight:700;font-size:15px;color:color-mix(in srgb,var(--cv) 90%,#000);margin:14px 0 6px;text-align:left}
+.toc-ch{display:flex;align-items:baseline;gap:6px;font-size:14.4px;line-height:1.55;margin:0 0 5px 6px;text-align:left}
+.toc-ch .tn{min-width:24px;color:#8a7760}
+.toc-ch .tl{flex:1;border-bottom:1px dotted #b9a588;transform:translateY(-4px);min-width:14px}
+.toc-ch .tp{font-family:var(--serif);font-size:13.5px;min-width:18px;text-align:right}
+.toc-ch.draft,.toc-part.draft{color:#a3937d}
+[data-goto]{cursor:pointer;border-radius:3px;transition:background .2s}
+[data-goto]:hover{background:rgba(91,26,24,.07)}
+
+#measure{position:absolute;left:-10000px;top:0;width:var(--W);height:var(--H);visibility:hidden;pointer-events:none}
+
+/* ---------- loader / toast ---------- */
+#loader{position:fixed;inset:0;display:grid;place-items:center;z-index:50;background:var(--scene);transition:opacity .5s}
+#loader.hide{opacity:0;pointer-events:none}
+.ld{text-align:center;font-family:var(--serif);color:#d9c9a8}
+.ld .big{font-size:54px;font-weight:900;letter-spacing:.04em;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#2a221c;color:#f3e7d1;border:1px solid rgba(201,164,92,.4);padding:10px 18px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- modal ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(10,8,6,.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:120;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fbf7ef;color:#2b231c;border-radius:14px;width:100%;max-width:400px;padding:26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5);font-family:var(--ui);max-height:90vh;overflow:auto}
+.modal.wide{max-width:620px}
+.modal h2{margin:0 0 4px;font-family:var(--serif);font-size:21px}
+.modal p.hint{margin:0 0 18px;color:#7a6a58;font-size:13.5px}
+.fld{display:block;margin-bottom:12px;font-size:13.5px;color:#5c4d3e;font-weight:500}
+.fld input,.fld textarea,.fld select{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid #ddd0bb;border-radius:8px;font-family:var(--ui);font-size:15px;background:#fff;color:#2b231c;outline:none}
+.fld input:focus,.fld textarea:focus{border-color:#8c5a3c;box-shadow:0 0 0 3px rgba(140,90,60,.15)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.btn{height:40px;padding:0 18px;border-radius:9px;border:1px solid #d9cbb4;background:#fff;color:#3a2e24;font-size:14.5px;cursor:pointer;font-weight:500;transition:.15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:#f3ebdd}
+.btn.primary{background:#5b1a18;border-color:#5b1a18;color:#fff}
+.btn.primary:hover{background:#73241f}
+.btn.danger{color:#a2261d;border-color:#ebc6c0}
+.btn.danger:hover{background:#fbecea}
+.btn.sm{height:32px;padding:0 11px;font-size:13px;border-radius:7px}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+.err{color:#b3261e;font-size:13.5px;min-height:18px;margin:-4px 0 8px}
+
+/* ---------- admin ---------- */
+#admin{position:fixed;inset:0;z-index:100;background:#f3eee5;color:#2b231c;display:none;flex-direction:column;font-family:var(--ui)}
+#admin.show{display:flex}
+.ad-top{height:60px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#fffdf9;border-bottom:1px solid #e5dccb;gap:12px}
+.ad-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;white-space:nowrap}
+.ad-brand .logo{font-family:var(--serif);font-weight:900;color:#5b1a18;font-size:20px}
+.chip{font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;background:#efe6d6;color:#6b5a48}
+.chip.fb{background:#e3f1e6;color:#2c6b3b}
+.chip.warn{background:#fdecc8;color:#8a5a00}
+.ad-actions{display:flex;gap:8px;align-items:center;overflow-x:auto}
+.menu-wrap{position:relative}
+.menu{position:absolute;right:0;top:46px;background:#fff;border:1px solid #e3d8c6;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.15);min-width:250px;padding:6px;display:none;z-index:5}
+.menu.show{display:block}
+.menu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;border-radius:7px;font-size:14px;cursor:pointer;color:#33291f}
+.menu button:hover{background:#f5efe4}
+.menu hr{border:0;border-top:1px solid #eee4d4;margin:4px 0}
+.ad-main{flex:1;display:flex;min-height:0}
+.ad-side{width:310px;flex:none;border-right:1px solid #e5dccb;background:#faf6ef;display:flex;flex-direction:column;min-height:0}
+.side-head{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 10px;font-weight:600;font-size:14px;color:#5c4d3e}
+#secList{list-style:none;margin:0;padding:0 8px 20px;overflow:auto;flex:1}
+.sec-item{display:flex;align-items:center;gap:8px;padding:9px 8px 9px 10px;border-radius:9px;cursor:pointer;margin-bottom:2px;border:1px solid transparent}
+.sec-item:hover{background:#f1e9dc}
+.sec-item.active{background:#fff;border-color:#e2d3bb;box-shadow:0 2px 8px rgba(80,50,20,.06)}
+.sec-item .k{font-size:11px;padding:2px 7px;border-radius:5px;background:#ece3d3;color:#6f5c47;flex:none;font-weight:600}
+.sec-item .k.part{background:#5b1a18;color:#fff}
+.sec-item .k.chapter{background:#f4e2c4;color:#7a4e12}
+.sec-item.indent{margin-left:14px}
+.sec-item .t{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec-item .dot{width:8px;height:8px;border-radius:50%;flex:none;background:#3c9a55}
+.sec-item .dot.draft{background:#d0c3ad}
+.sec-item .mv{display:none;gap:2px}
+.sec-item:hover .mv,.sec-item.active .mv{display:flex}
+.mv button{width:24px;height:24px;border:1px solid #e0d3be;background:#fff;border-radius:6px;cursor:pointer;font-size:12px;color:#6a5845;padding:0}
+.ad-editor{flex:1;overflow:auto;padding:22px 30px 60px}
+.ed-wrap{max-width:820px;margin:0 auto}
+.ed-meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:#fffdf9;border:1px solid #e7dcc9;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+.ed-meta label{display:flex;align-items:center;gap:7px;color:#4a3d31}
+.ed-meta select{padding:6px 8px;border:1px solid #ddd0bb;border-radius:7px;font-family:var(--ui);font-size:14px;background:#fff}
+.ed-meta input[type=checkbox]{width:17px;height:17px;accent-color:#5b1a18}
+.ed-title{width:100%;border:0;background:transparent;font-family:var(--serif);font-size:28px;font-weight:700;color:#22170f;padding:6px 2px;outline:none;border-bottom:1px dashed transparent}
+.ed-title:focus{border-bottom-color:#cdbb9c}
+.ed-sub{width:100%;border:0;background:transparent;font-family:var(--serif);font-size:17px;color:#6c4a33;padding:4px 2px 10px;outline:none}
+.toolbar{position:sticky;top:-22px;z-index:3;display:flex;flex-wrap:wrap;gap:4px;background:#fffdf9;border:1px solid #e3d8c6;border-radius:10px 10px 0 0;padding:6px}
+.toolbar button{min-width:34px;height:32px;border:1px solid transparent;background:none;border-radius:6px;cursor:pointer;font-size:14px;color:#3d3127;padding:0 8px}
+.toolbar button:hover{background:#f3ebdd;border-color:#e6d9c3}
+.toolbar .sep{width:1px;background:#e7dccb;margin:4px 3px}
+.rte{min-height:420px;background:#fffefb;border:1px solid #e3d8c6;border-top:0;border-radius:0 0 10px 10px;padding:26px 34px;outline:none;font-family:var(--text);font-size:17px;line-height:1.9;color:#2b231c}
+.rte p{margin:0 0 .7em}
+.rte h3{font-family:var(--serif);font-size:19px;margin:.8em 0 .4em}
+.rte blockquote{margin:.4em 0 .8em;padding-left:16px;border-left:3px solid #c9a87c;font-style:italic}
+.rte .al-center{text-align:center}.rte .al-right{text-align:right}
+.rte hr{border:0;border-top:1px dashed #cdbb9c;margin:1.2em 30%}
+.rte:empty::before{content:attr(data-ph);color:#b3a48e}
+.ed-note{background:#fff8e8;border:1px solid #f0dfb5;color:#7a5a17;border-radius:10px;padding:14px 16px;font-size:14.5px;line-height:1.7}
+.ed-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.wc{font-size:13px;color:#8a7a66}
+.cover-prev{display:flex;gap:16px;align-items:center;margin:4px 0 14px}
+.cover-prev .sw{width:70px;height:100px;border-radius:3px 6px 6px 3px;background-size:cover;background-position:center;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.colors{display:flex;gap:14px}
+.colors label{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#5c4d3e}
+.colors input[type=color]{width:42px;height:32px;border:1px solid #ddd0bb;border-radius:6px;padding:2px;background:#fff}
+#adMobileTabs{display:none}
+
+@media (max-width:860px){
+  .ad-side{position:absolute;inset:60px 0 0 0;width:auto;z-index:4;display:none}
+  .ad-side.show{display:flex}
+  #adMobileTabs{display:inline-flex}
+  .ad-editor{padding:16px 14px 60px}
+  .rte{padding:18px 16px;font-size:16px}
+  .ad-top{padding:0 10px}
+  .ad-brand .txt{display:none}
+  .btn .lbl{display:none}
+}
+@media (max-width:560px){
+  #topbar{padding:0 12px}
+  .brand small{display:none}
+  #indicator{min-width:0;font-size:13px}
+  .pill{padding:0 11px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="ld"><div class="big">১৮৪১</div><div style="margin-top:10px;font-size:15px;opacity:.75">বই খোলা হচ্ছে…</div></div></div>
+
+<header id="topbar">
+  <div class="brand" id="brand">১৮৪১ : দিনগুলো ঢাকা কলেজের</div>
+  <div class="top-right">
+    <button id="editFab" title="সম্পাদনা">✎ সম্পাদনা</button>
+    <button class="icon-btn" id="lockBtn" title="অ্যাডমিন লগইন" aria-label="অ্যাডমিন লগইন">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="stage">
+  <div id="fitbox"><div id="scaler"><div id="book"></div></div></div>
+</main>
+
+<button class="arrow" id="prevBtn" aria-label="আগের পাতা"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button class="arrow" id="nextBtn" aria-label="পরের পাতা"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+
+<footer id="bottombar">
+  <button class="pill" id="startBtn">প্রচ্ছদ</button>
+  <div id="indicator">প্রচ্ছদ</div>
+  <button class="pill" id="tocBtn">সূচিপত্র</button>
+</footer>
+
+<div id="measure"></div>
+<div id="toast"></div>
+
+<!-- login -->
+<div class="modal-bg" id="loginModal">
+  <form class="modal" id="loginForm" autocomplete="on">
+    <h2>অ্যাডমিন লগইন</h2>
+    <p class="hint" id="loginHint">বই সম্পাদনা করতে লগইন করুন।</p>
+    <label class="fld" id="emailFld">ইমেইল<input type="email" id="loginEmail" autocomplete="username"></label>
+    <label class="fld">পাসওয়ার্ড<input type="password" id="loginPass" autocomplete="current-password" required></label>
+    <div class="err" id="loginErr"></div>
+    <div class="row"><button type="button" class="btn" data-close>বাতিল</button><button type="submit" class="btn primary" id="loginSubmit">প্রবেশ করুন</button></div>
+  </form>
+</div>
+
+<!-- settings -->
+<div class="modal-bg" id="setModal">
+  <div class="modal wide">
+    <h2>বইয়ের তথ্য ও প্রচ্ছদ</h2>
+    <p class="hint">এখানকার পরিবর্তন প্রচ্ছদ, পেছনের প্রচ্ছদ আর পাতার মাথার লেখায় দেখাবে।</p>
+    <div class="grid2">
+      <label class="fld">বইয়ের নাম (প্রচ্ছদের বড় লেখা)<input id="mTitle"></label>
+      <label class="fld">উপনাম<input id="mSub"></label>
+      <label class="fld">প্রচ্ছদের উপরের ছোট লেখা<input id="mTag"></label>
+      <label class="fld">লেখকের নাম<input id="mAuthor"></label>
+    </div>
+    <label class="fld">পাতার মাথার লেখা (বাঁ পাতায়)<input id="mHead"></label>
+    <label class="fld">পেছনের প্রচ্ছদের লেখা<textarea id="mBack" rows="3"></textarea></label>
+    <div class="fld">প্রচ্ছদের ছবি (ঐচ্ছিক)
+      <div class="cover-prev">
+        <div class="sw" id="mSwatch"></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn sm" id="mImgPick">ছবি আপলোড</button>
+            <button type="button" class="btn sm danger" id="mImgClear">ছবি সরান</button>
+          </div>
+          <input type="file" id="mImgFile" accept="image/*" hidden>
+          <input id="mImgUrl" placeholder="অথবা ছবির লিংক (https://…)" style="padding:8px 10px;border:1px solid #ddd0bb;border-radius:8px;font-size:13.5px;min-width:240px">
+        </div>
+      </div>
+    </div>
+    <div class="colors">
+      <label>প্রচ্ছদের রং <input type="color" id="mCv"></label>
+      <label>সোনালি লেখার রং <input type="color" id="mAc"></label>
+    </div>
+    <div class="row" style="margin-top:20px"><button type="button" class="btn primary" data-close>ঠিক আছে</button></div>
+  </div>
+</div>
+
+<!-- password -->
+<div class="modal-bg" id="passModal">
+  <form class="modal" id="passForm">
+    <h2>পাসওয়ার্ড পরিবর্তন</h2>
+    <p class="hint">লোকাল মোডের অ্যাডমিন পাসওয়ার্ড (শুধু এই ব্রাউজারের জন্য)।</p>
+    <label class="fld">নতুন পাসওয়ার্ড<input type="password" id="newPass" required minlength="4"></label>
+    <div class="row"><button type="button" class="btn" data-close>বাতিল</button><button class="btn primary">পরিবর্তন করুন</button></div>
+  </form>
+</div>
+
+<!-- admin -->
+<div id="admin">
+  <div class="ad-top">
+    <div class="ad-brand">
+      <button class="btn sm" id="adMobileTabs">☰ অংশ</button>
+      <span class="logo">১৮৪১</span><span class="txt">সম্পাদনা প্যানেল</span>
+      <span class="chip" id="adMode">লোকাল</span>
+      <span class="chip warn" id="adDirty" style="display:none">অসংরক্ষিত</span>
+    </div>
+    <div class="ad-actions">
+      <button class="btn sm" id="btnSettings">🖼 <span class="lbl">প্রচ্ছদ ও তথ্য</span></button>
+      <div class="menu-wrap">
+        <button class="btn sm" id="btnMenu">⋯ <span class="lbl">আরও</span></button>
+        <div class="menu" id="adMenu">
+          <button data-act="download">⬇ index.html ডাউনলোড (লেখাসহ)</button>
+          <button data-act="export">⬇ ব্যাকআপ (JSON) ডাউনলোড</button>
+          <button data-act="import">⬆ ব্যাকআপ (JSON) থেকে আনুন</button>
+          <hr>
+          <button data-act="pass" id="actPass">🔑 পাসওয়ার্ড পরিবর্তন</button>
+          <button data-act="reset" id="actReset">↺ লোকাল পরিবর্তন মুছে মূল লেখায় ফিরুন</button>
+          <hr>
+          <button data-act="logout">⎋ লগআউট</button>
+        </div>
+      </div>
+      <button class="btn sm" id="btnView">📖 <span class="lbl">বই দেখুন</span></button>
+      <button class="btn sm primary" id="btnSave">💾 সংরক্ষণ</button>
+    </div>
+  </div>
+  <div class="ad-main">
+    <aside class="ad-side" id="adSide">
+      <div class="side-head"><span>বইয়ের অংশসমূহ</span><button class="btn sm" id="btnAdd">+ নতুন অংশ</button></div>
+      <ol id="secList"></ol>
+    </aside>
+    <section class="ad-editor" id="editor"></section>
+  </div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+</div>
+
+<script id="book-data" type="application/json">__BOOK_DATA__</script>
+<script>
+/* ================================================================
+   ১৮৪১ : দিনগুলো ঢাকা কলেজের — বই ভিউয়ার + অ্যাডমিন
+   ----------------------------------------------------------------
+   দুইভাবে চলে:
+
+   ১) লোকাল মোড (FIREBASE_CONFIG ফাঁকা থাকলে)
+      • ডিফল্ট পাসওয়ার্ড: LOCAL_DEFAULT_PASSWORD (নিচে বদলান)
+      • সংরক্ষণ শুধু আপনার ব্রাউজারে থাকে। সবার জন্য প্রকাশ করতে
+        অ্যাডমিন > আরও > "index.html ডাউনলোড" করে সেই ফাইলটি
+        হোস্টিংয়ে (GitHub Pages / Netlify ইত্যাদি) আপলোড করুন।
+
+   ২) Firebase মোড (লাইভ সম্পাদনা, সবাই সঙ্গে সঙ্গে দেখবে)
+      • Firebase Console > Authentication > Email/Password চালু করে
+        নিজের একটা ইউজার বানান।
+      • Firestore Database চালু করে এই Rules দিন:
+
+        rules_version = '2';
+        service cloud.firestore {
+          match /databases/{db}/documents {
+            match /books/{id} {
+              allow read: if true;
+              allow write: if request.auth != null
+                && request.auth.token.email == "আপনার-ইমেইল@gmail.com";
+            }
+          }
+        }
+
+      • Project settings > Web app এর config নিচে বসান।
+   ================================================================ */
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+const LOCAL_DEFAULT_PASSWORD = "1841";
+
+(() => {
+'use strict';
+const INITIAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const USE_FB = !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey);
+const FB_VER = '10.12.2';
+const W = 460, H = 690;
+const KEEP_MIN = 84, MIN_WORDS = 6;
+const LS_DATA = 'book1841:data', LS_PASS = 'book1841:pass', SS_AUTH = 'book1841:auth';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const BN = '০১২৩৪৫৬৭৮৯';
+const bn = n => String(n).replace(/\d/g, d => BN[d]);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+const ss = {
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch {} },
+  del(k) { try { sessionStorage.removeItem(k); } catch {} }
+};
+let toastT;
+function toast(msg, ms = 2600) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms);
+}
+function hash(str) { // শুধু লোকাল মোডের জন্য সাধারণ হ্যাশ
+  let h = 0x811c9dc5; const s = 'dc1841::' + str;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(36);
+}
+const uid = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/* ---------------- state ---------------- */
+let book = null, pages = [], secStart = {}, faces = [], leaves = [];
+let mode = 'spread', cur = 0, zc = 0;
+let isAdmin = false, dirty = false, selId = null, fb = null;
+
+/* ---------------- sanitize ---------------- */
+const BLOCK = new Set(['P','DIV','H1','H2','H3','H4','H5','H6','BLOCKQUOTE','LI','UL','OL','SECTION','ARTICLE','HR','TABLE','TBODY','TR','TD','TH','PRE','HEADER','FOOTER']);
+const SKIP = new Set(['SCRIPT','STYLE','META','LINK','TITLE','XML','O:P','IFRAME','OBJECT','IMG','SVG','VIDEO','AUDIO','BUTTON','INPUT','TEXTAREA','SELECT']);
+const INLINE = { STRONG: 'strong', B: 'strong', EM: 'em', I: 'em', U: 'u', BR: 'br' };
+function alignOf(n) {
+  const a = (n.style && n.style.textAlign) || n.getAttribute('align') || '';
+  if (/center/i.test(a) || n.classList.contains('al-center')) return 'al-center';
+  if (/right/i.test(a) || n.classList.contains('al-right')) return 'al-right';
+  return '';
+}
+function appendInline(n, dst) {
+  if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.data.replace(/ /g, ' '))); return; }
+  if (n.nodeType !== 1 || SKIP.has(n.tagName)) return;
+  let tag = INLINE[n.tagName];
+  if (!tag && n.style) {
+    if (/bold|[6-9]00/.test(n.style.fontWeight)) tag = 'strong';
+    else if (n.style.fontStyle === 'italic') tag = 'em';
+  }
+  if (tag === 'br') { dst.appendChild(document.createElement('br')); return; }
+  if (tag) { const e = document.createElement(tag); for (const c of [...n.childNodes]) appendInline(c, e); if (e.childNodes.length) dst.appendChild(e); }
+  else for (const c of [...n.childNodes]) appendInline(c, dst);
+}
+function walkBlocks(src, out) {
+  let para = null;
+  const flush = () => { if (para) { if (para.textContent.trim() || para.querySelector('br')) out.appendChild(para); para = null; } };
+  for (const n of [...src.childNodes]) {
+    if (n.nodeType === 3) {
+      if (!para) { if (!n.data.trim()) continue; para = document.createElement('p'); }
+      para.appendChild(document.createTextNode(n.data)); continue;
+    }
+    if (n.nodeType !== 1 || SKIP.has(n.tagName)) continue;
+    if (!BLOCK.has(n.tagName)) { if (!para) para = document.createElement('p'); appendInline(n, para); continue; }
+    flush();
+    if (n.tagName === 'HR') { out.appendChild(document.createElement('hr')); continue; }
+    if (n.tagName === 'BLOCKQUOTE') {
+      const bq = document.createElement('blockquote'); walkBlocks(n, bq);
+      if (bq.textContent.trim()) out.appendChild(bq); continue;
+    }
+    if ([...n.children].some(c => BLOCK.has(c.tagName))) { walkBlocks(n, out); continue; }
+    const el = document.createElement(/^H\d$/.test(n.tagName) ? 'h3' : 'p');
+    const al = alignOf(n); if (al) el.className = al;
+    for (const c of [...n.childNodes]) appendInline(c, el);
+    if (el.textContent.trim() || el.querySelector('br')) out.appendChild(el);
+  }
+  flush();
+}
+function sanitizeHTML(html) {
+  const t = document.createElement('template'); t.innerHTML = html || '';
+  const out = document.createElement('div'); walkBlocks(t.content, out);
+  return out.innerHTML;
+}
+const stripText = html => { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent.trim(); };
+
+/* ---------------- data ---------------- */
+function normalize(b) {
+  b = b && typeof b === 'object' ? b : {};
+  const emb = JSON.parse($('#book-data').textContent);
+  b.meta = Object.assign({}, emb.meta, b.meta || {});
+  if (!Array.isArray(b.sections)) b.sections = emb.sections;
+  b.sections = b.sections.map(s => Object.assign({
+    id: uid(), kind: 'chapter', title: '', subtitle: '', body: '',
+    published: true, newPage: true, numbered: true, layout: 'normal'
+  }, s));
+  b.version = 1;
+  return b;
+}
+async function initFB() {
+  if (fb) return fb;
+  const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
+  const [app, fs, au] = await Promise.all([
+    import(base + 'firebase-app.js'), import(base + 'firebase-firestore.js'), import(base + 'firebase-auth.js')
+  ]);
+  const a = app.initializeApp(FIREBASE_CONFIG);
+  fb = { fs, au, db: fs.getFirestore(a), auth: au.getAuth(a) };
+  return fb;
+}
+async function loadBook() {
+  const embedded = JSON.parse($('#book-data').textContent);
+  if (USE_FB) {
+    try {
+      await initFB();
+      const snap = await fb.fs.getDoc(fb.fs.doc(fb.db, 'books', 'main'));
+      if (snap.exists() && snap.data().data) return normalize(JSON.parse(snap.data().data));
+    } catch (e) { console.error(e); setTimeout(() => toast('অনলাইন ডেটা আনা যায়নি — ফাইলের লেখা দেখানো হচ্ছে'), 900); }
+    return normalize(embedded);
+  }
+  const saved = ls.get(LS_DATA);
+  if (saved) { try { return normalize(JSON.parse(saved)); } catch {} }
+  return normalize(embedded);
+}
+function cleanBookForSave() {
+  const b = JSON.parse(JSON.stringify(book));
+  b.sections.forEach(s => { s.body = sanitizeHTML(s.body); });
+  return b;
+}
+async function saveBook() {
+  const b = cleanBookForSave(); book = b;
+  const json = JSON.stringify(b);
+  if (USE_FB) {
+    if (json.length > 950000) { toast('লেখা/ছবি খুব বড় হয়ে গেছে (১ MB সীমা)। প্রচ্ছদের ছবি ছোট করুন।', 5000); return false; }
+    await initFB();
+    await fb.fs.setDoc(fb.fs.doc(fb.db, 'books', 'main'), { data: json, updatedAt: fb.fs.serverTimestamp() });
+  } else if (!ls.set(LS_DATA, json)) { toast('ব্রাউজারে সংরক্ষণ করা যায়নি (জায়গা কম হতে পারে)', 4000); return false; }
+  setDirty(false);
+  return true;
+}
+
+/* ---------------- pagination ---------------- */
+function mk(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function bodyBlocks(body, layout) {
+  const t = document.createElement('template'); t.innerHTML = sanitizeHTML(body);
+  const out = []; let i = 0;
+  for (const el of [...t.content.children]) {
+    el.classList.add('lay-' + layout);
+    if (el.tagName === 'P') { if (i === 0) el.classList.add('first'); out.push({ el, split: true }); }
+    else if (el.tagName === 'H3') out.push({ el, keep: true });
+    else out.push({ el });
+    i++;
+  }
+  return out;
+}
+function sectionBlocks(s, num, tocMap) {
+  switch (s.kind) {
+    case 'halftitle':
+      return [{ full: true, el: mk(`<div class="ht"><div class="ht-title">${esc(s.title)}</div><div class="ht-rule"></div><div class="ht-sub">${esc(s.subtitle)}</div>${stripText(s.body) ? `<div class="ht-foot">${sanitizeHTML(s.body)}</div>` : ''}</div>`) }];
+    case 'plain': {
+      const b = [];
+      if (s.title) b.push({ keep: true, el: mk(`<h2 class="sec-title lay-${s.layout}">${esc(s.title)}</h2>`) });
+      if (s.subtitle) b.push({ keep: true, el: mk(`<p class="sec-sub lay-${s.layout}">${esc(s.subtitle)}</p>`) });
+      return b.concat(bodyBlocks(s.body, s.layout));
+    }
+    case 'toc': {
+      const b = [{ keep: true, el: mk(`<h2 class="sec-title">${esc(s.title || 'সূচিপত্র')}</h2>`) }];
+      let n = 0;
+      for (const x of book.sections) {
+        if (x.kind === 'part') {
+          const go = x.published ? ` data-goto="${x.id}"` : '';
+          b.push({ keep: true, el: mk(`<div class="toc-part${x.published ? '' : ' draft'}"${go}>${esc(x.title)}${x.subtitle ? ' : ' + esc(x.subtitle) : ''}</div>`) });
+        } else if (x.kind === 'chapter') {
+          n++;
+          const pg = x.published && tocMap[x.id] != null ? bn(tocMap[x.id] + 1) : '';
+          const go = x.published ? ` data-goto="${x.id}"` : '';
+          b.push({ el: mk(`<div class="toc-ch${x.published ? '' : ' draft'}"${go}><span class="tn">${bn(n)}.</span><span class="tt">${esc(x.title)}</span><span class="tl"></span><span class="tp">${pg}</span></div>`) });
+        }
+      }
+      return b;
+    }
+    case 'part':
+      return [
+        { keep: true, el: mk(`<div class="part-head"><div class="part-label">${esc(s.title)}</div>${s.subtitle ? `<div class="part-title">${esc(s.subtitle)}</div>` : ''}<div class="orn">❦</div></div>`) },
+        ...bodyBlocks(s.body, 'intro'),
+        { el: mk('<div class="part-rule"></div>') }
+      ];
+    case 'chapter':
+    default:
+      return [
+        { keep: true, el: mk(`<div class="ch-head"><div class="ch-num">অধ্যায় ${bn(num)}</div><div class="ch-row"><span class="qmark">“</span><h2 class="ch-title">${esc(s.title)}</h2></div></div>`) },
+        ...bodyBlocks(s.body, 'normal')
+      ];
+  }
+}
+function textNodes(el) { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const a = []; while (w.nextNode()) a.push(w.currentNode); return a; }
+function countWords(el) { let n = 0; for (const t of textNodes(el)) { const m = t.data.match(/\S+/g); if (m) n += m.length; } return n; }
+function sliceWords(el, s, e) {
+  const c = el.cloneNode(true); let idx = 0;
+  for (const t of textNodes(c)) {
+    const toks = t.data.match(/\s+|\S+/g) || []; let keep = '';
+    for (const tok of toks) {
+      if (/\S/.test(tok)) { if (idx >= s && idx < e) keep += tok; idx++; }
+      else if (idx > s && idx < e) keep += tok;
+    }
+    t.data = keep;
+  }
+  return c;
+}
+function paginate() {
+  const meas = $('#measure');
+  meas.innerHTML = '<div class="page right"><div class="pg-body"><div class="flow"></div></div></div>';
+  const body = $('.pg-body', meas), flow = $('.flow', meas);
+  const avail = body.clientHeight;
+  const fits = () => flow.scrollHeight <= avail + 0.5;
+
+  const run = tocMap => {
+    const out = [], starts = {};
+    let pg = null, curSec = null, num = 0;
+    const close = () => { if (pg && pg.count > 0) { pg.html = flow.innerHTML; out.push(pg); } pg = null; flow.innerHTML = ''; };
+    const open = startsSection => { close(); pg = { count: 0, sec: curSec, startsSection, closed: false, valign: '' }; };
+    const mark = (b, startSec) => { if (startSec) starts[startSec.id] = out.length; pg.count++; if (b.full) pg.closed = true; };
+
+    function splitPlace(el, startSec) {
+      let rest = el, total = countWords(rest), first = true;
+      for (let guard = 0; guard < 500; guard++) {
+        flow.appendChild(rest);
+        if (fits()) { if (first && startSec) starts[startSec.id] = out.length; pg.count++; return; }
+        flow.removeChild(rest);
+        let lo = 0, hi = total - 1;
+        while (lo < hi) {
+          const mid = (lo + hi + 1) >> 1, piece = sliceWords(rest, 0, mid);
+          flow.appendChild(piece); const ok = fits(); flow.removeChild(piece);
+          if (ok) lo = mid; else hi = mid - 1;
+        }
+        let k = lo;
+        if (k < MIN_WORDS && pg.count > 0) { open(false); continue; }
+        if (k < 1) k = 1;
+        const piece = sliceWords(rest, 0, k); piece.classList.add('split-a'); flow.appendChild(piece);
+        if (first && startSec) starts[startSec.id] = out.length;
+        pg.count++; first = false;
+        rest = sliceWords(rest, k, total); rest.classList.add('cont'); rest.classList.remove('first'); total -= k;
+        open(false);
+        if (total <= 0) return;
+      }
+    }
+    function place(b, startSec) {
+      if (pg.closed) open(!!startSec);
+      if (b.full && pg.count > 0) open(!!startSec);
+      flow.appendChild(b.el);
+      if (fits()) {
+        if (b.keep && pg.count > 0 && avail - flow.scrollHeight < KEEP_MIN) {
+          flow.removeChild(b.el); open(!!startSec); flow.appendChild(b.el);
+        }
+        mark(b, startSec); return;
+      }
+      flow.removeChild(b.el);
+      if (b.split) { splitPlace(b.el, startSec); return; }
+      if (pg.count > 0) open(!!startSec);
+      flow.appendChild(b.el); mark(b, startSec);
+    }
+
+    for (const s of book.sections) {
+      if (s.kind === 'chapter') num++;
+      if (!s.published) continue;
+      const blocks = sectionBlocks(s, num, tocMap);
+      if (!blocks.length) continue;
+      curSec = s;
+      if (!pg || s.newPage || pg.closed) open(true);
+      if (s.layout === 'small' && pg.count === 0) pg.valign = 'vb';
+      blocks.forEach((b, i) => place(b, i === 0 ? s : null));
+    }
+    close();
+    return { out, starts };
+  };
+
+  const fake = {}; book.sections.forEach(s => fake[s.id] = 98);
+  const p1 = run(fake);
+  const p2 = run(p1.starts);
+  secStart = p2.starts;
+  pages = p2.out.map(pg => ({
+    html: pg.html,
+    showHead: !pg.startsSection,
+    headTitle: pg.sec.kind === 'part' ? (pg.sec.subtitle || pg.sec.title) : pg.sec.title,
+    numbered: pg.sec.numbered !== false,
+    valign: pg.valign,
+    secId: pg.sec.id
+  }));
+  meas.innerHTML = '';
+}
+
+/* ---------------- book rendering ---------------- */
+function applyTheme() {
+  const r = document.documentElement.style;
+  r.setProperty('--cv', book.meta.coverColor || '#5b1a18');
+  r.setProperty('--ac', book.meta.accentColor || '#c9a45c');
+  $('#brand').innerHTML = `${esc(book.meta.runningHead || book.meta.title)}<small>${esc(book.meta.author)}</small>`;
+  document.title = book.meta.runningHead || book.meta.title;
+}
+const ARCH = `<svg viewBox="0 0 250 250" fill="none" stroke="currentColor"><path d="M30 248 V118 A95 95 0 0 1 220 118 V248" stroke-width="1.4" opacity=".85"/><path d="M42 248 V120 A83 83 0 0 1 208 120 V248" stroke-width=".7" opacity=".55"/><path d="M118 22 l7 -9 l7 9 l-7 9 z" stroke-width="1" fill="currentColor" opacity=".8"/><path d="M30 160 H42 M208 160 H220 M30 200 H42 M208 200 H220" stroke-width=".7" opacity=".5"/></svg>`;
+function coverHTML() {
+  const m = book.meta;
+  return `<div class="cover">${m.coverImage ? `<div class="cv-img" style="background-image:url('${esc(m.coverImage)}')"></div>` : ''}
+    <div class="cv-frame">
+      ${m.tagline ? `<div class="cv-tag">${esc(m.tagline)}</div>` : '<div class="cv-tag"></div>'}
+      <div class="cv-arch" style="color:var(--ac)">${m.coverImage ? '' : ARCH}<div class="cv-title foil">${esc(m.title)}</div></div>
+      <div class="cv-orn"><i></i><b></b><i></i></div>
+      <div class="cv-sub">${esc(m.subtitle)}</div>
+      <div class="cv-author">${esc(m.author)}</div>
+    </div></div>`;
+}
+function backHTML() {
+  const m = book.meta;
+  return `<div class="backcover"><div class="cv-frame">
+      <div class="bc-mark foil">“</div>
+      <div class="bc-text">${esc(m.backText)}</div>
+      <div class="bc-author">— ${esc(m.author)}</div>
+      <div class="bc-year foil">${esc(m.title)}</div>
+    </div></div>`;
+}
+function pageHTML(i, side) {
+  const p = pages[i]; const headSide = i % 2 === 0 ? 'right' : 'left';
+  const head = p.showHead ? `<div class="pg-head">${esc(headSide === 'left' ? book.meta.runningHead : p.headTitle)}</div>` : '';
+  const foot = p.numbered ? `<div class="pg-foot">${bn(i + 1)}</div>` : '';
+  return `<div class="page ${side}">${head}<div class="pg-body ${p.valign || ''}"><div class="flow">${p.html}</div></div>${foot}</div>`;
+}
+function faceHTML(f, side) {
+  switch (f.t) {
+    case 'cover': return coverHTML();
+    case 'back': return backHTML();
+    case 'endpaper': return `<div class="endpaper ${side === 'left' ? 'l' : 'r'}"></div>`;
+    case 'page': return pageHTML(f.i, side);
+    default: return `<div class="page ${side} blank"></div>`;
+  }
+}
+function layoutFit() {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const availH = vh - 56 - 64 - 20;
+  const sSpread = Math.min((vw - 160) / (2 * W), availH / H);
+  const m = (sSpread >= 0.6 && vw >= 760) ? 'spread' : 'single';
+  const s = m === 'spread' ? Math.min(sSpread, 1.35) : Math.min((vw - 20) / W, availH / H, 1.35);
+  return { m, s };
+}
+function applyScale(s) {
+  const bw = (mode === 'spread' ? 2 : 1) * W;
+  const fit = $('#fitbox'); fit.style.width = bw * s + 'px'; fit.style.height = H * s + 'px';
+  $('#scaler').style.transform = `scale(${s})`;
+}
+const zFor = (k, flipped) => flipped ? k + 1 : leaves.length - k;
+function buildBook(targetPage) {
+  const { m, s } = layoutFit();
+  mode = m;
+  document.body.classList.toggle('single', mode === 'single');
+  faces = [];
+  if (mode === 'spread') {
+    faces.push({ t: 'cover' }, { t: 'endpaper' });
+    pages.forEach((_, i) => faces.push({ t: 'page', i }));
+    if (pages.length % 2 === 1) faces.push({ t: 'blank' });
+    faces.push({ t: 'endpaper' }, { t: 'back' });
+  } else {
+    faces.push({ t: 'cover' });
+    pages.forEach((_, i) => faces.push({ t: 'page', i }));
+    faces.push({ t: 'back' });
+  }
+  const bookEl = $('#book');
+  bookEl.classList.add('no-anim');
+  bookEl.innerHTML = '<div class="book-shadow"></div>';
+  leaves = [];
+  const pairs = [];
+  if (mode === 'spread') for (let k = 0; k < faces.length; k += 2) pairs.push([faces[k], faces[k + 1]]);
+  else faces.forEach(f => pairs.push([f, { t: 'blank' }]));
+  pairs.forEach(([f, b], k) => {
+    const el = document.createElement('div');
+    el.className = 'leaf';
+    el.innerHTML = `<div class="face front">${faceHTML(f, 'right')}</div><div class="face back">${faceHTML(b, 'left')}</div>`;
+    el.addEventListener('transitionend', e => {
+      if (e.target !== el || e.propertyName !== 'transform') return;
+      el.style.transitionDelay = ''; el.classList.remove('turning');
+      const fl = el.classList.contains('flipped');
+      el.style.zIndex = zFor(k, fl);
+      if (mode === 'single' && fl) el.classList.add('gone');
+    });
+    bookEl.appendChild(el); leaves.push(el);
+  });
+  applyScale(s);
+  let c = 0;
+  if (targetPage === Infinity) c = maxCur();
+  else if (typeof targetPage === 'number' && targetPage >= 0) c = curForPage(targetPage);
+  setInstant(c);
+}
+const maxCur = () => mode === 'spread' ? leaves.length : leaves.length - 1;
+function curForPage(p) {
+  const f = faces.findIndex(x => x.t === 'page' && x.i === p);
+  if (f < 0) return 0;
+  return mode === 'spread' ? (f % 2 === 0 ? f / 2 : (f + 1) / 2) : f;
+}
+function setInstant(c) {
+  const bookEl = $('#book'); bookEl.classList.add('no-anim');
+  cur = Math.max(0, Math.min(c, maxCur()));
+  leaves.forEach((el, k) => {
+    const fl = k < cur;
+    el.classList.toggle('flipped', fl); el.classList.remove('turning');
+    el.classList.toggle('gone', mode === 'single' && fl);
+    el.style.transitionDelay = ''; el.style.zIndex = zFor(k, fl);
+  });
+  updateUI();
+  void bookEl.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => bookEl.classList.remove('no-anim')));
+}
+function flipTo(c) {
+  c = Math.max(0, Math.min(c, maxCur()));
+  if (c === cur) return;
+  const fwd = c > cur, list = [];
+  if (fwd) for (let k = cur; k < c; k++) list.push(k); else for (let k = cur - 1; k >= c; k--) list.push(k);
+  const step = list.length > 6 ? Math.max(18, 420 / list.length) : 90;
+  list.forEach((k, j) => {
+    const el = leaves[k], d = Math.round(j * step);
+    el.style.transitionDelay = d + 'ms'; el.style.setProperty('--d', d + 'ms');
+    el.style.zIndex = 1000 + (++zc);
+    el.classList.remove('gone'); el.classList.add('turning');
+    void el.offsetWidth;
+    el.classList.toggle('flipped', fwd);
+  });
+  cur = c; updateUI();
+}
+const next = () => flipTo(cur + 1);
+const prev = () => flipTo(cur - 1);
+function goToPage(p) { if (p >= 0 && p < pages.length) flipTo(curForPage(p)); }
+function goToSection(id) { if (secStart[id] != null) goToPage(secStart[id]); }
+function visiblePages() {
+  if (mode === 'spread') {
+    if (cur === 0 || cur === leaves.length) return [];
+    return [faces[2 * cur - 1], faces[2 * cur]].filter(f => f && f.t === 'page').map(f => f.i);
+  }
+  const f = faces[cur]; return f && f.t === 'page' ? [f.i] : [];
+}
+function updateUI() {
+  const bookEl = $('#book'), sh = $('.book-shadow');
+  if (mode === 'spread') {
+    const tx = cur === 0 ? -W / 2 : cur === leaves.length ? W / 2 : 0;
+    bookEl.style.transform = `translateX(${tx}px)`;
+    if (sh) sh.className = 'book-shadow ' + (cur === 0 ? '' : cur === leaves.length ? 'end' : 'open');
+  } else bookEl.style.transform = '';
+  $('#prevBtn').disabled = cur <= 0;
+  $('#nextBtn').disabled = cur >= maxCur();
+  const vp = visiblePages();
+  let txt;
+  if (cur === 0) txt = 'প্রচ্ছদ';
+  else if ((mode === 'spread' && cur === leaves.length) || (mode === 'single' && cur === maxCur())) txt = 'শেষ প্রচ্ছদ';
+  else if (!vp.length) txt = 'ভেতরের প্রচ্ছদ';
+  else txt = 'পৃষ্ঠা ' + vp.map(i => bn(i + 1)).join('–') + ' / ' + bn(pages.length);
+  $('#indicator').textContent = txt;
+  $('#startBtn').textContent = cur === 0 ? 'শুরু করুন' : 'প্রচ্ছদ';
+}
+function rerender(keep = true) {
+  const vp = visiblePages();
+  const atEnd = cur > 0 && cur === maxCur();
+  const target = !keep ? 0 : atEnd ? Infinity : vp.length ? vp[0] : (cur > 0 ? 0 : -1);
+  applyTheme(); paginate(); buildBook(target);
+}
+
+/* ---------------- viewer events ---------------- */
+$('#nextBtn').onclick = next;
+$('#prevBtn').onclick = prev;
+$('#startBtn').onclick = () => cur === 0 ? next() : flipTo(0);
+$('#tocBtn').onclick = () => {
+  const t = book.sections.find(s => s.kind === 'toc' && s.published);
+  if (t) goToSection(t.id); else toast('সূচিপত্র প্রকাশিত নেই');
+};
+$('#book').addEventListener('click', e => {
+  const g = e.target.closest('[data-goto]');
+  if (g) { e.stopPropagation(); goToSection(g.dataset.goto); return; }
+  if (mode === 'single') {
+    const r = $('#scaler').getBoundingClientRect();
+    ((e.clientX - r.left) / r.width < 0.33) ? prev() : next(); return;
+  }
+  const leaf = e.target.closest('.leaf');
+  if (!leaf) return;
+  leaf.classList.contains('flipped') ? prev() : next();
+});
+let tx0 = null, ty0 = 0;
+$('#stage').addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
+$('#stage').addEventListener('touchend', e => {
+  if (tx0 == null) return;
+  const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; tx0 = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { dx < 0 ? next() : prev(); }
+}, { passive: true });
+// প্রতিটা ট্যাপ যেন দুবার ঘুরে না যায়: swipe হলে click বাতিল
+$('#stage').addEventListener('click', e => { }, true);
+document.addEventListener('keydown', e => {
+  if ($('#admin').classList.contains('show') || $('.modal-bg.show')) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') flipTo(0);
+  else if (e.key === 'End') flipTo(maxCur());
+});
+let rzT;
+window.addEventListener('resize', () => {
+  clearTimeout(rzT);
+  rzT = setTimeout(() => {
+    const { m, s } = layoutFit();
+    if (m !== mode) rerender(true); else applyScale(s);
+  }, 160);
+});
+
+/* ---------------- auth ---------------- */
+function openModal(id) { $('#' + id).classList.add('show'); }
+function closeModal(id) { $('#' + id).classList.remove('show'); }
+$$('.modal-bg').forEach(m => {
+  m.addEventListener('mousedown', e => { if (e.target === m) m.classList.remove('show'); });
+  $$('[data-close]', m).forEach(b => b.onclick = () => m.classList.remove('show'));
+});
+function setAdmin(v) {
+  isAdmin = v; document.body.classList.toggle('is-admin', v);
+}
+function askLogin() {
+  if (isAdmin) { openAdmin(); return; }
+  $('#loginErr').textContent = '';
+  $('#emailFld').style.display = USE_FB ? '' : 'none';
+  $('#loginEmail').required = USE_FB;
+  $('#loginHint').textContent = USE_FB ? 'Firebase অ্যাকাউন্টের ইমেইল ও পাসওয়ার্ড দিন।' : 'অ্যাডমিন পাসওয়ার্ড দিন।';
+  $('#loginPass').value = '';
+  openModal('loginModal');
+  setTimeout(() => (USE_FB ? $('#loginEmail') : $('#loginPass')).focus(), 50);
+}
+$('#lockBtn').onclick = askLogin;
+$('#editFab').onclick = openAdmin;
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const btn = $('#loginSubmit'); btn.disabled = true; $('#loginErr').textContent = '';
+  try {
+    if (USE_FB) {
+      await initFB();
+      await fb.au.signInWithEmailAndPassword(fb.auth, $('#loginEmail').value.trim(), $('#loginPass').value);
+    } else {
+      const stored = ls.get(LS_PASS) || hash(LOCAL_DEFAULT_PASSWORD);
+      if (hash($('#loginPass').value) !== stored) throw new Error('bad');
+      ss.set(SS_AUTH, '1');
+    }
+    setAdmin(true); closeModal('loginModal'); openAdmin();
+  } catch (err) {
+    console.warn(err);
+    $('#loginErr').textContent = 'লগইন হয়নি — ইমেইল বা পাসওয়ার্ড ভুল।';
+  } finally { btn.disabled = false; }
+};
+async function logout() {
+  if (dirty && !confirm('অসংরক্ষিত পরিবর্তন আছে। তবুও লগআউট করবেন?')) return;
+  if (USE_FB && fb) { try { await fb.au.signOut(fb.auth); } catch {} }
+  ss.del(SS_AUTH); setAdmin(false); closeAdmin();
+  if (dirty) { book = await loadBook(); setDirty(false); rerender(true); }
+  toast('লগআউট হয়েছে');
+}
+
+/* ---------------- admin ---------------- */
+const KINDS = { halftitle: 'নামপত্র', plain: 'সাধারণ পাতা', toc: 'সূচিপত্র', part: 'পর্ব', chapter: 'অধ্যায়' };
+const LAYOUTS = { normal: 'সাধারণ (justify)', simple: 'বাঁ দিকে, ফাঁকা লাইন', center: 'মাঝখানে', small: 'ছোট লেখা, নিচে', titlepage: 'শিরোনাম পাতা' };
+function setDirty(v) {
+  dirty = v; $('#adDirty').style.display = v ? '' : 'none';
+}
+function openAdmin() {
+  if (!isAdmin) { askLogin(); return; }
+  $('#admin').classList.add('show');
+  $('#adMode').textContent = USE_FB ? 'Firebase · লাইভ' : 'লোকাল মোড';
+  $('#adMode').className = 'chip' + (USE_FB ? ' fb' : '');
+  $('#actPass').style.display = USE_FB ? 'none' : '';
+  $('#actReset').style.display = USE_FB ? 'none' : '';
+  if (!selId || !book.sections.find(s => s.id === selId)) {
+    const vp = visiblePages(); selId = vp.length ? pages[vp[0]].secId : book.sections[0]?.id;
+  }
+  renderList(); renderEditor();
+  if (location.hash !== '#admin') history.replaceState(null, '', '#admin');
+}
+function closeAdmin() {
+  $('#admin').classList.remove('show'); $('#adMenu').classList.remove('show');
+  if (location.hash === '#admin') history.replaceState(null, '', location.pathname + location.search);
+}
+function chapterNums() { const m = {}; let n = 0; book.sections.forEach(s => { if (s.kind === 'chapter') m[s.id] = ++n; }); return m; }
+function renderList() {
+  const nums = chapterNums(); let inPart = false;
+  $('#secList').innerHTML = book.sections.map((s, i) => {
+    if (s.kind === 'part') inPart = true; else if (s.kind !== 'chapter') inPart = false;
+    const label = s.kind === 'chapter' ? `${bn(nums[s.id])}. ${s.title || 'শিরোনামহীন'}` : s.kind === 'part' ? `${s.title}${s.subtitle ? ' : ' + s.subtitle : ''}` : (s.title || (s.kind === 'plain' ? stripText(s.body).slice(0, 30) || 'শিরোনামহীন পাতা' : KINDS[s.kind]));
+    return `<li class="sec-item ${s.id === selId ? 'active' : ''} ${s.kind === 'chapter' && inPart ? 'indent' : ''}" data-id="${s.id}">
+      <span class="k ${s.kind}">${KINDS[s.kind] || s.kind}</span><span class="t">${esc(label)}</span>
+      <span class="mv"><button data-mv="-1" title="উপরে">↑</button><button data-mv="1" title="নিচে">↓</button></span>
+      <span class="dot ${s.published ? '' : 'draft'}" title="${s.published ? 'প্রকাশিত' : 'খসড়া (বইয়ে দেখাবে না)'}"></span></li>`;
+  }).join('');
+}
+$('#secList').addEventListener('click', e => {
+  const li = e.target.closest('.sec-item'); if (!li) return;
+  const id = li.dataset.id, mv = e.target.closest('[data-mv]');
+  if (mv) {
+    const i = book.sections.findIndex(s => s.id === id), j = i + (+mv.dataset.mv);
+    if (j < 0 || j >= book.sections.length) return;
+    [book.sections[i], book.sections[j]] = [book.sections[j], book.sections[i]];
+    setDirty(true); renderList(); return;
+  }
+  selId = id; renderList(); renderEditor();
+  $('#adSide').classList.remove('show');
+});
+$('#adMobileTabs').onclick = () => $('#adSide').classList.toggle('show');
+$('#btnAdd').onclick = () => {
+  const i = book.sections.findIndex(s => s.id === selId);
+  const s = { id: uid(), kind: 'chapter', title: 'নতুন অধ্যায়', subtitle: '', body: '', published: false, newPage: true, numbered: true, layout: 'normal' };
+  book.sections.splice(i < 0 ? book.sections.length : i + 1, 0, s);
+  selId = s.id; setDirty(true); renderList(); renderEditor();
+  $('#adSide').classList.remove('show');
+  setTimeout(() => { const t = $('#fTitle'); t && (t.focus(), t.select()); }, 30);
+};
+const TB = [
+  ['bold', '<b>B</b>', 'মোটা'], ['italic', '<i>I</i>', 'বাঁকা'], ['underline', '<u>U</u>', 'আন্ডারলাইন'], '|',
+  ['h3', 'উপশিরোনাম', 'উপশিরোনাম'], ['p', 'অনুচ্ছেদ', 'সাধারণ অনুচ্ছেদ'], ['blockquote', '❝ উদ্ধৃতি', 'উদ্ধৃতি'], '|',
+  ['justifyLeft', '⇤', 'বাঁয়ে'], ['justifyCenter', '↔', 'মাঝখানে'], ['justifyRight', '⇥', 'ডানে'], '|',
+  ['hr', '✻ ✻ ✻', 'দৃশ্য বিরতি'], ['removeFormat', '⌫ ফরম্যাট', 'ফরম্যাট মুছুন'], '|', ['undo', '↶', 'আগের অবস্থা'], ['redo', '↷', 'পরের অবস্থা']
+];
+function renderEditor() {
+  const ed = $('#editor');
+  const s = book.sections.find(x => x.id === selId);
+  if (!s) { ed.innerHTML = '<div class="ed-wrap"><div class="ed-note">বাঁ দিক থেকে একটি অংশ বাছাই করুন, অথবা “+ নতুন অংশ” চাপুন।</div></div>'; return; }
+  const hasBody = s.kind !== 'toc';
+  const note = {
+    halftitle: 'নামপত্র: বড় শিরোনাম, তার নিচে রেখা আর উপনাম। নিচের বক্সে কিছু লিখলে পাতার নিচের দিকে দেখাবে (যেমন লেখকের নাম)।',
+    toc: 'সূচিপত্র নিজে থেকেই তৈরি হয় — সব পর্ব ও অধ্যায়ের নাম আর পৃষ্ঠা নম্বর বসে যায়। খসড়া অধ্যায়ের নাম দেখাবে, কিন্তু পৃষ্ঠা নম্বর থাকবে না।',
+    part: 'পর্ব: “শিরোনাম” ঘরে লিখুন যেমন “দ্বিতীয় পর্ব”, “উপশিরোনাম” ঘরে পর্বের নাম। নিচে ছোট ভূমিকা লেখা যায়।'
+  }[s.kind];
+  ed.innerHTML = `<div class="ed-wrap">
+    <div class="ed-meta">
+      <label>ধরন <select id="fKind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}" ${s.kind === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      ${s.kind === 'plain' ? `<label>লেআউট <select id="fLayout">${Object.entries(LAYOUTS).map(([k, v]) => `<option value="${k}" ${s.layout === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>` : ''}
+      <label><input type="checkbox" id="fPub" ${s.published ? 'checked' : ''}> বইয়ে প্রকাশিত</label>
+      <label><input type="checkbox" id="fNew" ${s.newPage ? 'checked' : ''}> নতুন পাতা থেকে শুরু</label>
+      <label><input type="checkbox" id="fNum" ${s.numbered ? 'checked' : ''}> পৃষ্ঠা নম্বর</label>
+    </div>
+    ${note ? `<div class="ed-note" style="margin-bottom:14px">${note}</div>` : ''}
+    <input class="ed-title" id="fTitle" placeholder="শিরোনাম" value="${esc(s.title)}">
+    ${['plain', 'part', 'halftitle'].includes(s.kind) ? `<input class="ed-sub" id="fSub" placeholder="উপশিরোনাম (ঐচ্ছিক)" value="${esc(s.subtitle)}">` : ''}
+    ${hasBody ? `<div class="toolbar" id="tb">${TB.map(b => b === '|' ? '<span class="sep"></span>' : `<button type="button" data-cmd="${b[0]}" title="${b[2]}">${b[1]}</button>`).join('')}</div>
+    <div class="rte" id="fBody" contenteditable="true" spellcheck="false" data-ph="এখানে লেখা শুরু করুন… (Word বা অন্য কোথাও থেকে পেস্ট করলেও চলবে)">${sanitizeHTML(s.body)}</div>` : ''}
+    <div class="ed-foot">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="btnGoSec">📖 এই অংশ বইয়ে দেখুন</button>
+        <button class="btn danger" id="btnDel">🗑 মুছে ফেলুন</button>
+      </div>
+      <span class="wc" id="wc"></span>
+    </div></div>`;
+  const upd = () => { setDirty(true); renderList(); };
+  $('#fKind').onchange = e => { s.kind = e.target.value; if (s.kind === 'plain' && !LAYOUTS[s.layout]) s.layout = 'normal'; upd(); renderEditor(); };
+  $('#fLayout') && ($('#fLayout').onchange = e => { s.layout = e.target.value; upd(); });
+  $('#fPub').onchange = e => { s.published = e.target.checked; upd(); };
+  $('#fNew').onchange = e => { s.newPage = e.target.checked; upd(); };
+  $('#fNum').onchange = e => { s.numbered = e.target.checked; upd(); };
+  $('#fTitle').oninput = e => { s.title = e.target.value; upd(); };
+  $('#fSub') && ($('#fSub').oninput = e => { s.subtitle = e.target.value; upd(); });
+  $('#btnDel').onclick = () => {
+    if (!confirm(`“${s.title || KINDS[s.kind]}” অংশটি মুছে ফেলবেন?`)) return;
+    const i = book.sections.indexOf(s); book.sections.splice(i, 1);
+    selId = (book.sections[i] || book.sections[i - 1] || {}).id; upd(); renderEditor();
+  };
+  $('#btnGoSec').onclick = () => {
+    closeAdmin(); rerender(true);
+    if (!s.published) { toast('এই অংশটি এখনো খসড়া — “বইয়ে প্রকাশিত” টিক দিন'); return; }
+    setTimeout(() => goToSection(s.id), 60);
+  };
+  const body = $('#fBody');
+  if (body) {
+    try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch {}
+    const wc = () => { const n = (body.textContent.match(/\S+/g) || []).length; $('#wc').textContent = `শব্দ: ${bn(n)}`; };
+    wc();
+    body.addEventListener('input', () => { s.body = body.innerHTML; setDirty(true); wc(); });
+    body.addEventListener('paste', e => {
+      e.preventDefault();
+      const cd = e.clipboardData; const html = cd.getData('text/html'); const txt = cd.getData('text/plain');
+      let out;
+      if (html) out = sanitizeHTML(html);
+      else out = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => `<p>${esc(l)}</p>`).join('');
+      document.execCommand('insertHTML', false, out);
+    });
+    $('#tb').addEventListener('mousedown', e => e.preventDefault());
+    $('#tb').addEventListener('click', e => {
+      const b = e.target.closest('[data-cmd]'); if (!b) return;
+      const c = b.dataset.cmd; body.focus();
+      if (c === 'h3' || c === 'p' || c === 'blockquote') document.execCommand('formatBlock', false, c);
+      else if (c === 'hr') document.execCommand('insertHorizontalRule');
+      else document.execCommand(c);
+      s.body = body.innerHTML; setDirty(true); wc();
+    });
+  } else $('#wc').textContent = '';
+}
+
+/* settings modal */
+function openSettings() {
+  const m = book.meta;
+  $('#mTitle').value = m.title || ''; $('#mSub').value = m.subtitle || ''; $('#mTag').value = m.tagline || '';
+  $('#mAuthor').value = m.author || ''; $('#mHead').value = m.runningHead || ''; $('#mBack').value = m.backText || '';
+  $('#mCv').value = m.coverColor || '#5b1a18'; $('#mAc').value = m.accentColor || '#c9a45c';
+  $('#mImgUrl').value = m.coverImage && !m.coverImage.startsWith('data:') ? m.coverImage : '';
+  swatch(); openModal('setModal');
+}
+function swatch() {
+  const m = book.meta, sw = $('#mSwatch');
+  sw.style.backgroundColor = m.coverColor;
+  sw.style.backgroundImage = m.coverImage ? `url('${m.coverImage}')` : 'none';
+}
+const metaBind = { mTitle: 'title', mSub: 'subtitle', mTag: 'tagline', mAuthor: 'author', mHead: 'runningHead', mBack: 'backText', mCv: 'coverColor', mAc: 'accentColor' };
+Object.entries(metaBind).forEach(([id, key]) => $('#' + id).addEventListener('input', e => { book.meta[key] = e.target.value; setDirty(true); swatch(); }));
+$('#mImgUrl').addEventListener('change', e => { book.meta.coverImage = e.target.value.trim(); setDirty(true); swatch(); });
+$('#mImgPick').onclick = () => $('#mImgFile').click();
+$('#mImgClear').onclick = () => { book.meta.coverImage = ''; $('#mImgUrl').value = ''; setDirty(true); swatch(); };
+$('#mImgFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const max = 900, r = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    book.meta.coverImage = c.toDataURL('image/jpeg', 0.8); URL.revokeObjectURL(url);
+    $('#mImgUrl').value = ''; setDirty(true); swatch();
+  };
+  img.src = url; e.target.value = '';
+};
+$('#btnSettings').onclick = openSettings;
+
+/* top actions */
+$('#btnSave').onclick = async () => {
+  const b = $('#btnSave'); b.disabled = true; const old = b.innerHTML; b.textContent = 'সংরক্ষণ হচ্ছে…';
+  try {
+    if (await saveBook()) { toast(USE_FB ? 'সংরক্ষিত — সবাই নতুন লেখা দেখতে পাবে ✓' : 'এই ব্রাউজারে সংরক্ষিত ✓ (সবার জন্য: আরও > index.html ডাউনলোড)', 3600); renderEditor(); }
+  } catch (e) { console.error(e); toast('সংরক্ষণ ব্যর্থ: ' + (e.code || e.message), 5000); }
+  finally { b.disabled = false; b.innerHTML = old; }
+};
+$('#btnView').onclick = () => { closeAdmin(); rerender(true); if (dirty) toast('অসংরক্ষিত পরিবর্তন শুধু আপনি দেখছেন — সংরক্ষণ করতে ভুলবেন না', 3600); };
+$('#btnMenu').onclick = e => { e.stopPropagation(); $('#adMenu').classList.toggle('show'); };
+document.addEventListener('click', e => { if (!e.target.closest('.menu-wrap')) $('#adMenu').classList.remove('show'); });
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+$('#adMenu').addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  $('#adMenu').classList.remove('show');
+  const act = b.dataset.act;
+  if (act === 'download') {
+    const json = JSON.stringify(cleanBookForSave()).replace(/</g, '\\u003c');
+    const re = /(<script id="book-data" type="application\/json">)[\s\S]*?(<\/script>)/;
+    if (!re.test(INITIAL_HTML)) { toast('ফাইল তৈরি করা যায়নি'); return; }
+    download('index.html', INITIAL_HTML.replace(re, (_, a, z) => a + json + z), 'text/html;charset=utf-8');
+    toast('নতুন index.html ডাউনলোড হলো — এটাই হোস্টিংয়ে আপলোড করুন', 4000);
+  } else if (act === 'export') {
+    const d = new Date().toISOString().slice(0, 10);
+    download(`book-1841-backup-${d}.json`, JSON.stringify(cleanBookForSave(), null, 2), 'application/json');
+  } else if (act === 'import') $('#importFile').click();
+  else if (act === 'pass') { $('#newPass').value = ''; openModal('passModal'); }
+  else if (act === 'reset') {
+    if (!confirm('এই ব্রাউজারে সংরক্ষিত সব পরিবর্তন মুছে index.html এর মূল লেখায় ফিরবেন?')) return;
+    ls.del(LS_DATA); book = normalize(JSON.parse($('#book-data').textContent)); setDirty(false);
+    selId = book.sections[0].id; renderList(); renderEditor(); toast('মূল লেখায় ফেরানো হয়েছে');
+  } else if (act === 'logout') logout();
+});
+$('#importFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result); if (!d.sections) throw 0;
+      book = normalize(d); selId = book.sections[0]?.id; setDirty(true); renderList(); renderEditor();
+      toast('ব্যাকআপ আনা হয়েছে — সংরক্ষণ চাপুন');
+    } catch { toast('ফাইলটি সঠিক ব্যাকআপ নয়'); }
+  };
+  r.readAsText(f); e.target.value = '';
+};
+$('#passForm').onsubmit = e => {
+  e.preventDefault(); const v = $('#newPass').value;
+  if (v.length < 4) return;
+  ls.set(LS_PASS, hash(v)); closeModal('passModal'); toast('পাসওয়ার্ড বদলানো হয়েছে');
+};
+document.addEventListener('keydown', e => {
+  if ($('#admin').classList.contains('show') && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); $('#btnSave').click(); }
+});
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('hashchange', () => { if (location.hash === '#admin') askLogin(); });
+
+/* ---------------- boot ---------------- */
+(async function boot() {
+  const fontsP = Promise.all([
+    document.fonts.load('400 16px "Tiro Bangla"', 'বাংলা'), document.fonts.load('italic 16px "Tiro Bangla"', 'বাংলা'),
+    document.fonts.load('700 16px "Noto Serif Bengali"', 'বাংলা'), document.fonts.load('900 16px "Noto Serif Bengali"', '১৮৪১'),
+    document.fonts.load('600 16px "Noto Serif Bengali"', 'বাংলা'), document.fonts.load('800 16px "Noto Serif Bengali"', 'বাংলা')
+  ]).catch(() => {});
+  const timeout = new Promise(r => setTimeout(r, 4000));
+  book = await loadBook();
+  await Promise.race([Promise.all([fontsP, document.fonts.ready]), timeout]);
+  applyTheme(); paginate(); buildBook(-1);
+  $('#loader').classList.add('hide');
+  if (USE_FB) {
+    fb.au.onAuthStateChanged(fb.auth, u => { setAdmin(!!u); if (u && location.hash === '#admin') openAdmin(); });
+  } else if (ss.get(SS_AUTH) === '1') setAdmin(true);
+  if (location.hash === '#admin' && !USE_FB) askLogin();
+  // ফন্ট দেরিতে এলে আবার পাতা সাজানো
+  document.fonts.ready.then(() => { if (!$('#admin').classList.contains('show')) rerender(true); });
+})();
+})();
+</script>
+</body>
+</html>
